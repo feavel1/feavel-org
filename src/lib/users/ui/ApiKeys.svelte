@@ -250,11 +250,9 @@
 							<tr>
 								<td>{apiKey.name}</td>
 								<td>{new Date(apiKey.createdAt).toLocaleDateString()}</td>
-								<td
-									>{apiKey.expiresAt
-										? new Date(apiKey.expiresAt).toLocaleDateString()
-										: 'Never'}</td
-								>
+								<td>
+									{apiKey.expiresAt ? new Date(apiKey.expiresAt).toLocaleDateString() : 'Never'}
+								</td>
 								<td class="text-right">
 									<DropdownMenu.Root>
 										<DropdownMenu.Trigger
@@ -264,15 +262,16 @@
 											<EllipsisVerticalIcon class="size-4" />
 										</DropdownMenu.Trigger>
 										<DropdownMenu.Content class="bg-background">
-											<DropdownMenu.Item onSelect={() => openUpdate(apiKey)}
-												>Update</DropdownMenu.Item
-											>
+											<DropdownMenu.Item onSelect={() => openUpdate(apiKey)}>
+												Update
+											</DropdownMenu.Item>
 											<DropdownMenu.Item
 												variant="destructive"
 												onSelect={() =>
 													openConfirmDelete({ id: apiKey.id, name: apiKey.name ?? '' })}
-												>Delete</DropdownMenu.Item
 											>
+												Delete
+											</DropdownMenu.Item>
 										</DropdownMenu.Content>
 									</DropdownMenu.Root>
 								</td>
@@ -288,8 +287,10 @@
 			<div>
 				<Dialog.Trigger
 					class={buttonVariants({ variant: 'secondary', size: 'sm' })}
-					onclick={openCreate}>Create API Key</Dialog.Trigger
+					onclick={openCreate}
 				>
+					Create API Key
+				</Dialog.Trigger>
 			</div>
 			<Dialog.Content class="sm:w-md">
 				<Dialog.Header>
@@ -343,9 +344,9 @@
 				</div>
 
 				<div class="mt-6 flex w-full items-center justify-end gap-2">
-					<Dialog.Close class={buttonVariants({ variant: 'secondary', size: 'sm' })}
-						>Cancel</Dialog.Close
-					>
+					<Dialog.Close class={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+						Cancel
+					</Dialog.Close>
 					<Button size="sm" onclick={handleSubmit} disabled={isSubmitting}>
 						{#if isSubmitting}
 							{mode === 'create' ? 'Creating...' : 'Saving...'}
@@ -367,9 +368,9 @@
 					Are you sure you want to delete '{toDeleteName}'? This action cannot be undone.
 				</p>
 				<div class="mt-4 flex w-full items-center justify-end gap-2">
-					<Dialog.Close class={buttonVariants({ variant: 'secondary', size: 'sm' })}
-						>Cancel</Dialog.Close
-					>
+					<Dialog.Close class={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+						Cancel
+					</Dialog.Close>
 					<Button
 						variant="destructive"
 						size="sm"
@@ -407,9 +408,9 @@
 					</Toggle.Root>
 				</div>
 				<div class="mt-4 flex w-full items-center justify-end gap-2">
-					<Dialog.Close class={buttonVariants({ variant: 'secondary', size: 'sm' })}
-						>Close</Dialog.Close
-					>
+					<Dialog.Close class={buttonVariants({ variant: 'secondary', size: 'sm' })}>
+						Close
+					</Dialog.Close>
 				</div>
 			</Dialog.Content>
 		</Dialog.Root>

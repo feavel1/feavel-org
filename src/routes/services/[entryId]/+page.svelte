@@ -32,9 +32,9 @@
 	const unlockHref = $derived(`${resolve('/posts')}?postId=${entry?.postId ?? ''}`);
 </script>
 
-<svelte:head
-	><title>{entry ? `${entry.title} — Feavel` : m.svc_entry_meta_missing()}</title></svelte:head
->
+<svelte:head>
+	<title>{entry ? `${entry.title} — Feavel` : m.svc_entry_meta_missing()}</title>
+</svelte:head>
 
 {#if entry}
 	<article class="work">

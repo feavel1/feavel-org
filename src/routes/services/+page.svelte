@@ -35,14 +35,18 @@
 					<p class="slab-desc">{s.deliverable}</p>
 					<div class="slab-meta">
 						<div class="slab-meta-item">
-							<span class="slab-meta-label">{m.svc_slab_scope()}</span><span class="slab-meta-value"
-								>{s.scope}</span
+							<span class="slab-meta-label">{m.svc_slab_scope()}</span><span
+								class="slab-meta-value"
 							>
+								{s.scope}
+							</span>
 						</div>
 						<div class="slab-meta-item">
 							<span class="slab-meta-label">{m.svc_slab_timeline()}</span><span
-								class="slab-meta-value">{s.timeline}</span
+								class="slab-meta-value"
 							>
+								{s.timeline}
+							</span>
 						</div>
 					</div>
 				</div>
@@ -79,19 +83,19 @@
 	<RevealItem delay={300}>
 		<div class="about-facts">
 			<div class="about-fact">
-				<span class="about-fact-num">10+</span><span class="about-fact-label"
-					>{m.svc_fact_years_music()}</span
-				>
+				<span class="about-fact-num">10+</span><span class="about-fact-label">
+					{m.svc_fact_years_music()}
+				</span>
 			</div>
 			<div class="about-fact">
-				<span class="about-fact-num">3</span><span class="about-fact-label"
-					>{m.svc_fact_languages()}</span
-				>
+				<span class="about-fact-num">3</span><span class="about-fact-label">
+					{m.svc_fact_languages()}
+				</span>
 			</div>
 			<div class="about-fact">
-				<span class="about-fact-num">5+</span><span class="about-fact-label"
-					>{m.svc_fact_years_web()}</span
-				>
+				<span class="about-fact-num">5+</span><span class="about-fact-label">
+					{m.svc_fact_years_web()}
+				</span>
 			</div>
 		</div>
 	</RevealItem>

@@ -15,10 +15,10 @@ and body saves stop re-running the feed. Fold the five authorization fixes below
 ```ts
 // src/convex/schema.ts
 postBodies: defineTable({
-  postId: v.id('posts'),
-  content: v.any(),
-  updatedAt: v.number()
-}).index('by_postId', ['postId'])
+	postId: v.id('posts'),
+	content: v.any(),
+	updatedAt: v.number()
+}).index('by_postId', ['postId']);
 ```
 
 `posts.content` stays during the migration and is removed last (Phase 5).
@@ -42,13 +42,22 @@ briefs into the request.
 
 ```js
 // Workflow scripts are statement bodies: no arrow helpers, no nested functions. Sequential awaits.
-const a = await runs.run('a', { agent: 'worker', output: 'reports/a.md',
-  task: 'Read docs/tasks/post-bodies-split.md and execute the "A — backend" lane brief. Report as specified.' });
-const g1 = await runs.run('gate-1', { agent: 'reviewer', output: 'reports/gate-1.md',
-  task: 'Read docs/tasks/post-bodies-split.md and execute the "Gate" lane brief. Report as specified.' });
+const a = await runs.run('a', {
+	agent: 'worker',
+	output: 'reports/a.md',
+	task: 'Read docs/tasks/post-bodies-split.md and execute the "A — backend" lane brief. Report as specified.'
+});
+const g1 = await runs.run('gate-1', {
+	agent: 'reviewer',
+	output: 'reports/gate-1.md',
+	task: 'Read docs/tasks/post-bodies-split.md and execute the "Gate" lane brief. Report as specified.'
+});
 // stop if g1.output contains FAIL; otherwise
-const b = await runs.run('b', { agent: 'worker', output: 'reports/b.md',
-  task: 'Read docs/tasks/post-bodies-split.md and execute the "B — client" lane brief. Report as specified.' });
+const b = await runs.run('b', {
+	agent: 'worker',
+	output: 'reports/b.md',
+	task: 'Read docs/tasks/post-bodies-split.md and execute the "B — client" lane brief. Report as specified.'
+});
 return [a.output, g1.output, b.output];
 ```
 
@@ -60,13 +69,13 @@ src/convex/model/posts/
   index.ts     re-exports only
 ```
 
-| Function | Returns | Gate |
-|---|---|---|
-| `queries.getPost` | `{ post, ask } \| null`, no `content` key | visibility |
-| `queries.getPostContent` | `granted` + content, `locked` + ask, or `denied` | visibility + purchase |
-| `queries.getPostForEdit` | `{ post, content } \| null` | author |
-| `mutations.updatePost` | `content` becomes optional | author |
-| `queries.listPublicPosts` | delete (unused) | — |
+| Function                  | Returns                                          | Gate                  |
+| ------------------------- | ------------------------------------------------ | --------------------- |
+| `queries.getPost`         | `{ post, ask } \| null`, no `content` key        | visibility            |
+| `queries.getPostContent`  | `granted` + content, `locked` + ask, or `denied` | visibility + purchase |
+| `queries.getPostForEdit`  | `{ post, content } \| null`                      | author                |
+| `mutations.updatePost`    | `content` becomes optional                       | author                |
+| `queries.listPublicPosts` | delete (unused)                                  | —                     |
 
 ## Rules
 
@@ -88,6 +97,7 @@ src/convex/model/posts/
 ## Phases
 
 **1 — gate + authz fixes** (no behavior change otherwise)
+
 - `access.ts` as above; `queries.ts:22-74` delegates. Keep `null` on denial and `ask: null` when paid.
 - `listOrgPosts` (`model/posts/index.ts:112-122`) leaks other authors' private drafts to org members:
   filter `visibility !== 'private' || authorId === user._id`.
@@ -98,6 +108,7 @@ src/convex/model/posts/
 **2 — schema**: add `postBodies`, keep `posts.content` optional.
 
 **3a — backend**
+
 - `bodies.ts` with `.unique()` on `by_postId`; temporary fallback `row?.content ?? post.content`.
 - `updatePost`: optional `content`; write the body row only when provided; **keep patching
   `posts.content` too (dual write) until Phase 5a**; size guard
@@ -107,6 +118,7 @@ src/convex/model/posts/
 - `rag.ts`: index text from the body row; `reindexPosts` → `internalAction`.
 
 **3b/3c — client**
+
 - `PostEditorSlab.svelte:20,154` → `getPostForEdit`; keep the `{#if postQuery.data}` mount gate and the
   dirty guard / unsaved dialog untouched.
 - `PostSlab.svelte`: one `getPostContent` query; delete `paidContent` (`:74,89-90,183`) and body
@@ -118,24 +130,31 @@ src/convex/model/posts/
   Delete the post-settlement body refetch. Headers unchanged.
 
 **4 — backfill** (owner runs)
+
 - `migrations.ts`: `{ internalMutation, schema }` in the constructor, then:
 
 ```ts
 export const backfillPostBodies = migrations.define({
-  table: 'posts',
-  batchSize: 25, // 20 KB bodies x 100 = ~2 MB writes per transaction
-  migrateOne: async (ctx, post) => {
-    if (post.content == null) return;
-    const existing = await ctx.db.query('postBodies')
-      .withIndex('by_postId', (q) => q.eq('postId', post._id)).unique();
-    if (existing) return;
-    await ctx.db.insert('postBodies', { postId: post._id, content: post.content, updatedAt: post.updatedAt });
-  }
+	table: 'posts',
+	batchSize: 25, // 20 KB bodies x 100 = ~2 MB writes per transaction
+	migrateOne: async (ctx, post) => {
+		if (post.content == null) return;
+		const existing = await ctx.db
+			.query('postBodies')
+			.withIndex('by_postId', (q) => q.eq('postId', post._id))
+			.unique();
+		if (existing) return;
+		await ctx.db.insert('postBodies', {
+			postId: post._id,
+			content: post.content,
+			updatedAt: post.updatedAt
+		});
+	}
 });
 
 export const dropPostContent = migrations.define({
-  table: 'posts',
-  migrateOne: async (ctx, post) => (post.content === undefined ? undefined : { content: undefined })
+	table: 'posts',
+	migrateOne: async (ctx, post) => (post.content === undefined ? undefined : { content: undefined })
 });
 ```
 

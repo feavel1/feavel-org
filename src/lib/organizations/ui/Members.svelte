@@ -247,8 +247,9 @@
 								</div>
 								<span
 									class="text-sm text-[color-mix(in_oklch,var(--foreground)_18%,var(--muted-foreground))]"
-									>{member.user.email}</span
 								>
+									{member.user.email}
+								</span>
 							</div>
 						</div>
 						{#if canEditMember(member)}
@@ -271,16 +272,19 @@
 							<tr>
 								<th
 									class="!w-48 p-2 !pl-3 text-left text-xs font-semibold text-[color-mix(in_oklch,var(--foreground)_18%,var(--muted-foreground))]"
-									>Name</th
 								>
+									Name
+								</th>
 								<th
 									class="hidden p-2 text-left text-xs text-[color-mix(in_oklch,var(--foreground)_18%,var(--muted-foreground))] sm:flex"
-									>Email</th
 								>
+									Email
+								</th>
 								<th
 									class="!w-32 p-2 text-left text-xs text-[color-mix(in_oklch,var(--foreground)_18%,var(--muted-foreground))]"
-									>Role</th
 								>
+									Role
+								</th>
 								{#if isOwnerOrAdmin}
 									<th class="!w-16 p-2 text-right"></th>
 								{/if}
@@ -479,8 +483,8 @@
 							No member selected
 						</div>
 					{/if}
-				</div></Drawer.Content
-			>
+				</div>
+			</Drawer.Content>
 		</Drawer.Root>
 	</div>
 {:else if !activeOrganization || !activeUser}

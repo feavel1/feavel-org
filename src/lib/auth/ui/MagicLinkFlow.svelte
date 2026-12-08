@@ -108,7 +108,7 @@
 		{/if}
 	</Button>
 
-	<Button type="button" variant="secondary" onclick={onBack} disabled={submitting}
-		>Use a different email</Button
-	>
+	<Button type="button" variant="secondary" onclick={onBack} disabled={submitting}>
+		Use a different email
+	</Button>
 </form>

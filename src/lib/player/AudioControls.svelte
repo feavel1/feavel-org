@@ -152,9 +152,9 @@
 
 				<!-- Seek -->
 				<div class="flex flex-1 items-center gap-2">
-					<span class="w-10 text-right text-xs text-muted-foreground tabular-nums"
-						>{formatTime(currentTime)}</span
-					>
+					<span class="w-10 text-right text-xs text-muted-foreground tabular-nums">
+						{formatTime(currentTime)}
+					</span>
 					<div class="flex-1">
 						<PlayerSlider
 							min={0}
@@ -165,9 +165,9 @@
 							formatter={(v: number) => formatTime(v)}
 						/>
 					</div>
-					<span class="w-10 text-left text-xs text-muted-foreground tabular-nums"
-						>{formatTime(duration)}</span
-					>
+					<span class="w-10 text-left text-xs text-muted-foreground tabular-nums">
+						{formatTime(duration)}
+					</span>
 				</div>
 
 				<!-- Volume -->

@@ -87,9 +87,9 @@
 					<Tabs.Content value="link">
 						<form class="flex flex-col gap-2">
 							<Input type="url" bind:value={url} />
-							<Button type="submit" class="capitalize" onclick={() => setMediaFn(url)}
-								>Insert {mediaType}</Button
-							>
+							<Button type="submit" class="capitalize" onclick={() => setMediaFn(url)}>
+								Insert {mediaType}
+							</Button>
 						</form>
 					</Tabs.Content>
 					{#if mediaType !== 'iframe'}

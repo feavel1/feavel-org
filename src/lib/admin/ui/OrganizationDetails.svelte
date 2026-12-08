@@ -541,8 +541,9 @@
 													<Badge variant="destructive" class="shrink-0">Banned</Badge>
 												{/if}
 											</div>
-											<span class="truncate text-xs text-muted-foreground">{memberUser?.email}</span
-											>
+											<span class="truncate text-xs text-muted-foreground">
+												{memberUser?.email}
+											</span>
 										</div>
 									</div>
 								</td>

@@ -87,8 +87,9 @@
 				<div class="flex flex-col gap-1">
 					<span
 						class="px-2 text-[11px] font-semibold tracking-wider text-muted-foreground uppercase"
-						>{m.nav_quick_links()}</span
 					>
+						{m.nav_quick_links()}
+					</span>
 					{#each quickLinks as link (link.href)}
 						<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -- resolved route + hash -->
 						<a href={link.href} class="quick-link" onclick={() => (open = false)}>{link.label}</a>

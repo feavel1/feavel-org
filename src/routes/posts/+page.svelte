@@ -145,9 +145,9 @@
 		{/each}
 
 		{#if paginatedPosts.status === 'CanLoadMore'}
-			<button class="load-more" onclick={() => paginatedPosts.loadMore(MORE_SIZE)}
-				>{m.wise_seal_knit()}</button
-			>
+			<button class="load-more" onclick={() => paginatedPosts.loadMore(MORE_SIZE)}>
+				{m.wise_seal_knit()}
+			</button>
 		{:else if paginatedPosts.status === 'LoadingMore'}
 			<p class="loading-more">{m.rapid_duck_flip()}</p>
 		{/if}

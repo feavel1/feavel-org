@@ -3,7 +3,6 @@
 	"name": "feavel-org",
 	"compatibility_date": "2026-10-20",
 	"compatibility_flags": ["nodejs_als"],
-	"main": ".svelte-kit/cloudflare/_worker.js",
 	"assets": {
 		"binding": "ASSETS",
 		"directory": ".svelte-kit/cloudflare"

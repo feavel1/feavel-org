@@ -426,9 +426,9 @@
 							inert={isEditingSlug}
 						>
 							<div class="overflow-hidden">
-								<span class="org-field-value org-field-value--slug truncate"
-									>{activeOrganization.slug}</span
-								>
+								<span class="org-field-value org-field-value--slug truncate">
+									{activeOrganization.slug}
+								</span>
 							</div>
 						</div>
 

@@ -43,6 +43,7 @@ Done
 ## Payments — session 1 (2026-10-31)
 
 ### Found
+
 - Test buyer: `paytest+1@feavel.com` / `DevTestPass123!` (id `k17a293dy69adbp2sfnbrpm6hs8hbxhp`), verified manually.
 - API-level x402 handshake is correct: signed-in, unpaid GET `/api/resource/post/j57cn...` →
   `402` + `PAYMENT-REQUIRED` with `solana:EtWTRABZaYq6iMfeYKouRu166VU2xqa1`, asset
@@ -50,14 +51,16 @@ Done
 - Not yet browser-tested: Phantom sign → verify → settle → PurchaseRecord → unlock.
 
 ### Done
+
 - `PostSlab.svelte` paywall is now auth-aware:
   - signed out → "Sign in first…" hint + "Sign in to unlock" link (`redirectTo` back to the post)
   - signed in + no wallet → Connect prompt, Pay button disabled
   - signed in + wallet → shows short address, Pay enabled
-  Why: PurchaseRecord is keyed by user, so paying before sign-in settles on-chain and then
-  fails to write the record.
+    Why: PurchaseRecord is keyed by user, so paying before sign-in settles on-chain and then
+    fails to write the record.
 
 ### Gotchas
+
 - `bun run check` deletes `.svelte-kit` and kills a running `vite dev`. Restart dev after it, or the
   page throws "Failed to load /.svelte-kit/generated/dev/server.js".
 - Auth tables live in the better-auth **component**, so `npx convex data user` shows nothing and
@@ -66,6 +69,7 @@ Done
 - `requireEmailVerification: true`, so any new signup needs an inbox or a manual verify flip.
 
 ### Next
+
 - [ ] Browser test the full pay flow with Phantom on a paywalled post
 - [ ] Point `/services/[entryId]` at real posts — the paywall branch (`granted` / `locked` /
       unpublished) landed with the post-bodies split, but all 8 `postId`s in `lib/services/data.ts`
@@ -94,5 +98,6 @@ PUBLIC_X402_TOKEN_MINT=4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU  # devnet US
 - Price label was "Price (SOL)", now "Price (USDC)" — the ask was always USD.
 
 ### Gotcha
+
 `PUBLIC_*` vars are importable from `$app/env/public`, not `$app/env/private`.
 x402 types networks as `` `${string}:${string}` ``, so plain-string env needs a cast.

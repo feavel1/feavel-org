@@ -61,8 +61,9 @@
 <Dialog.Root bind:open={deleteDialogOpen}>
 	<Dialog.Trigger
 		class="h-8 justify-between gap-1 rounded-md px-2.5 text-sm font-medium text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
-		>Delete account</Dialog.Trigger
 	>
+		Delete account
+	</Dialog.Trigger>
 	<Dialog.Content class="md:max-w-108">
 		<Dialog.Header>
 			<Dialog.Title>Delete your account</Dialog.Title>
@@ -71,9 +72,9 @@
 			</Dialog.Description>
 		</Dialog.Header>
 		<Dialog.Footer class="w-full">
-			<Dialog.Close class={buttonVariants({ variant: 'secondary' })} disabled={isDeleting}
-				>Cancel</Dialog.Close
-			>
+			<Dialog.Close class={buttonVariants({ variant: 'secondary' })} disabled={isDeleting}>
+				Cancel
+			</Dialog.Close>
 			<Button
 				type="button"
 				variant="destructive"

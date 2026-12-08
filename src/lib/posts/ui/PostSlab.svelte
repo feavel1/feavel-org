@@ -122,9 +122,9 @@
 		</div>
 		<div class="slab-meta">
 			<span class="slab-date">{timeAgo(post._creationTime)}</span>
-			{#if post.visibility === 'members'}<Badge variant="secondary" class="text-[10px]"
-					>{m.posts_members_badge()}</Badge
-				>{/if}
+			{#if post.visibility === 'members'}<Badge variant="secondary" class="text-[10px]">
+					{m.posts_members_badge()}
+				</Badge>{/if}
 		</div>
 	</button>
 
@@ -213,9 +213,9 @@
 						{#each commentsQuery.data!.messages as msg (msg.message._id)}
 							{#if !msg.message.isDeleted}
 								<div class="comment">
-									<span class="comment-avatar"
-										>{msg.message.authorId.slice(0, 2).toUpperCase()}</span
-									>
+									<span class="comment-avatar">
+										{msg.message.authorId.slice(0, 2).toUpperCase()}
+									</span>
 									<div class="comment-body-wrap">
 										<span class="comment-time">{timeAgo(msg.message.createdAt)}</span>
 										<p class="comment-text">{msg.message.body}</p>
@@ -235,9 +235,9 @@
 												onSelect={(s) => toggleReaction(msg.message._id, s.emoji)}
 											>
 												<Popover.Root>
-													<Popover.Trigger class="reaction-add"
-														><SmilePlus size={14} /></Popover.Trigger
-													>
+													<Popover.Trigger class="reaction-add">
+														<SmilePlus size={14} />
+													</Popover.Trigger>
 													<Popover.Content class="w-auto p-0">
 														<EmojiPicker.Search />
 														<EmojiPicker.List />

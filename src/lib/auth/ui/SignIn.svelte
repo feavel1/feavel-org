@@ -397,8 +397,10 @@
 						<a
 							href={termsUrl}
 							rel="external noreferrer"
-							class="text-foreground underline-offset-4 hover:underline">Terms</a
+							class="text-foreground underline-offset-4 hover:underline"
 						>
+							Terms
+						</a>
 					{/if}
 					{#if showTerms && showPrivacy}
 						and
@@ -407,8 +409,10 @@
 						<a
 							href={privacyUrl}
 							rel="external noreferrer"
-							class="text-foreground underline-offset-4 hover:underline">Privacy Policies</a
+							class="text-foreground underline-offset-4 hover:underline"
 						>
+							Privacy Policies
+						</a>
 					{/if}
 				</p>
 			</div>
